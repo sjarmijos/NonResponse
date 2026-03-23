@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error de carga</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0f2027, #203a43, #000000);
+      font-family: 'Segoe UI', sans-serif;
+      color: #00f7ff;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+    }
+
+    .spinner {
+      width: 120px;
+      height: 120px;
+      border: 4px solid rgba(0, 247, 255, 0.2);
+      border-top: 4px solid #00f7ff;
+      border-radius: 50%;
+      animation: spin 1.2s linear infinite;
+      margin: 0 auto 30px;
+      box-shadow: 0 0 20px #00f7ff;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      animation: glitch 1.5s infinite;
+    }
+
+    p {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px #ff00c8, -2px -2px #00fff9; }
+      20% { text-shadow: -2px 2px #ff00c8, 2px -2px #00fff9; }
+      40% { text-shadow: 2px -2px #ff00c8, -2px 2px #00fff9; }
+      60% { text-shadow: -2px -2px #ff00c8, 2px 2px #00fff9; }
+      80% { text-shadow: 2px 2px #ff00c8, -2px -2px #00fff9; }
+      100% { text-shadow: -2px 2px #ff00c8, 2px -2px #00fff9; }
+    }
+
+    .progress {
+      width: 250px;
+      height: 6px;
+      background: rgba(0,255,255,0.1);
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00f7ff, #00ff88);
+      animation: load 4s ease forwards;
+    }
+
+    @keyframes load {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .error {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff4d4d;
+      opacity: 0;
+      animation: showError 1s ease forwards;
+      animation-delay: 4s;
+    }
+
+    @keyframes showError {
+      to { opacity: 1; }
+    }
+
+    /* partículas futuristas */
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #00f7ff;
+      animation: float 6s infinite linear;
+      opacity: 0.5;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-800px);
+        opacity: 1;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="spinner"></div>
+    <h1>SYSTEM LOADING...</h1>
+    <div class="progress">
+      <div class="progress-bar"></div>
+    </div>
+    <p>Inicializando módulos del sistema...</p>
+    <div class="error">⚠ ERROR: No se pudo cargar el sistema</div>
+  </div>
+
+  <script>
+    // generar partículas futuristas
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.top = Math.random() * 100 + 'vh';
+      particle.style.animationDuration = (Math.random() * 5 + 3) + 's';
+      document.body.appendChild(particle);
+    }
+  </script>
+</body>
+</html>
